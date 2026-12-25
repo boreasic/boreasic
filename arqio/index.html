@@ -11,18 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..750&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../styles.css" />
-    <script>
-      let language = navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
-      try {
-        const savedLanguage = localStorage.getItem("boreasic-language");
-        const savedTheme = localStorage.getItem("boreasic-theme");
-        if (savedLanguage === "en" || savedLanguage === "es") language = savedLanguage;
-        if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
-      } catch {
-        // Use the browser preferences when storage is disabled.
-      }
-      document.documentElement.lang = language;
-    </script>
+    <script src="../product.js"></script>
   </head>
   <body class="product-page">
     <a class="skip-link" href="#arqio-content"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
@@ -47,9 +36,9 @@
       </section>
 
       <figure class="product-preview">
-        <img src="../assets/arqio-ipad.webp" alt="Arqio showing a TikZ source pane beside an editable cow illustration." width="1100" height="1596" />
+        <img src="../assets/arqio-iphone.webp" alt="The Arqio editor on iPhone with a shaded cow illustration on the canvas." width="800" height="1740" />
         <figcaption class="mono">
-          <span lang="en">Arqio on iPad</span><span lang="es">Arqio en iPad</span>
+          <span lang="en">Arqio on iPhone</span><span lang="es">Arqio en iPhone</span>
         </figcaption>
       </figure>
 
