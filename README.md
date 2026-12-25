@@ -2,24 +2,33 @@
 
 Static marketing site for GitHub Pages.
 
+## Logo
+
+The [Boreasic logo specification](docs/boreasic_logo.md) covers the vector assets reconstructed from the *PFM actualizado* reference, including the 18° tilt and its connection to Boreas.
+
+## Preview
+
+Run `python3 -m http.server 8765` from the site checkout and open [localhost:8765](http://localhost:8765/).
+
 ## Publish
 
 In the GitHub repository, enable **Settings → Pages → Deploy from a branch**, selecting `main` and `/ (root)`.
 
-## Google Apps Script events
+## Contact form
 
 Paste [`gas/Code.gs`](gas/Code.gs) into a new Apps Script project, then deploy it as a **Web app** that executes as you and has access for **Anyone**. Set `GAS_ENDPOINT` in [`script.js`](script.js) to the deployment URL.
 
-Every button with `data-gas-event` sends a `POST` payload like:
+The contact form sends a `POST` payload like:
 
 ```json
 {
-  "event": "start_project",
+  "event": "contact_email",
   "source": "boreasic.com",
-  "timestamp": "2026-08-21T09:23:56.712Z"
+  "timestamp": "2026-08-21T09:23:56.712Z",
+  "email": "you@company.com"
 }
 ```
 
-Apps Script web apps require `mode: "no-cors"` when cross-origin requests do not return CORS headers. The request is delivered, but the browser cannot inspect its response.
+The browser sends the request in `no-cors` mode and receives an opaque response.
 
-The contact form sends `event: "contact_email"` and an `email` property. The script validates the email, allows one confirmation per email address per hour, and sends the user a confirmation email.
+The script validates the email and sends at most one confirmation per email address per hour. Mock the endpoint when testing the form in a preview.

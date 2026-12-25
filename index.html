@@ -2,195 +2,265 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="boreasic designs and builds dependable web applications, automation, and digital products." />
-    <title>boreasic — Software that moves business forward</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Boreasic designs and builds web apps, native iOS apps, internal tools, and automations." />
+    <meta name="color-scheme" content="light dark" />
+    <title>Boreasic — Software that keeps business moving</title>
+    <link rel="icon" href="assets/boreasic_logo_mark.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..750&family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+    <script defer src="hero.js"></script>
   </head>
-  <body class="intro-active">
-    <div class="intro" aria-hidden="true">
-      <div class="intro-rotation">
-        <i class="intro-leaf"></i><i class="intro-leaf"></i><i class="intro-leaf"></i>
-        <i class="intro-leaf"></i><i class="intro-leaf"></i><i class="intro-leaf"></i>
-      </div>
-    </div>
+  <body id="top">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="#" aria-label="boreasic home">
-        <img class="brand-logo header-logo" src="assets/boreasic-mark.png" alt="boreasic" />
-        <span class="brand-name">BOREASIC</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#services" data-i18n="nav-services">Services</a>
-        <a href="#clients" data-i18n="nav-clients">Clients</a>
-      </nav>
-      <div class="header-actions">
-        <button class="icon-button" id="search-toggle" type="button" aria-label="Search the page" data-i18n-aria="search-label">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+      <div class="header-inner">
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open main menu" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
         </button>
-        <a class="icon-button" href="#contact" aria-label="Contact Boreasic" data-i18n-aria="contact-label">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"></path><path d="m4 7 8 6 8-6"></path></svg>
+        <a class="brand" href="#top" aria-label="Boreasic home" data-i18n-aria="home-label">
+          <span class="brand-mark" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"></span>
         </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-aria="main-nav">
+          <a href="#top" aria-current="page"><span data-i18n="nav-home">Home</span></a>
+          <a href="#services" data-i18n="nav-services">Services</a>
+          <a href="#approach" data-i18n="nav-approach">Approach</a>
+          <a href="#featured">OmniTrip</a>
+          <a href="#clients" data-i18n="nav-clients">Clients</a>
+          <a class="mobile-contact" href="#contact" data-i18n="footer-connect">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-button" id="search-toggle" type="button" aria-label="Search the page" data-i18n-aria="search-label" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8" /><path d="m16 16 4.2 4.2" /></svg>
+          </button>
+          <a class="button header-contact" href="#contact" data-i18n="hero-cta">Build with us</a>
+        </div>
       </div>
     </header>
 
-    <main>
-      <section class="hero">
+    <main id="main">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <canvas class="hero-scene" aria-hidden="true"></canvas>
+        <div class="hero-orbit" aria-hidden="true">
+          <span class="service-icon web-icon">↗</span>
+          <span class="service-icon ios-icon">◫</span>
+          <span class="service-icon tools-icon">▦</span>
+          <span class="service-icon automation-icon">⌘</span>
+          <span class="service-icon ios-icon">◫</span>
+          <span class="service-icon web-icon">↗</span>
+          <span class="service-icon tools-icon">▦</span>
+          <span class="service-icon automation-icon">⌘</span>
+        </div>
         <div class="hero-copy">
-          <p class="eyebrow reveal" data-i18n-html="hero-eyebrow">Software studio <span>●</span> Building for the web</p>
-          <h1 class="reveal" data-i18n-html="hero-title">Software that<br />keeps business<br /><em>moving.</em></h1>
-          <p class="hero-intro reveal" data-i18n="hero-intro">
-            boreasic designs and builds web apps, internal tools, and smart automations for teams ready to work better.
-          </p>
-          <div class="hero-actions reveal">
-            <a class="button" href="#contact" data-i18n-html="hero-cta">Build with us <span>↗</span></a>
-            <a class="text-link" href="#services" data-i18n-html="hero-link">What we make <span>↓</span></a>
+          <div class="hero-brand" role="img" aria-label="Boreasic">
+            <span class="brand-mark" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"></span>
+          </div>
+          <h1 id="hero-title" data-i18n="hero-title">Software that keeps business moving.</h1>
+          <p data-i18n="hero-intro">Boreasic designs and builds web apps, internal tools, and smart automations for teams ready to work better.</p>
+          <div class="actions hero-actions">
+            <a class="button" href="#contact"><span aria-hidden="true">↗</span><span data-i18n="hero-cta">Build with us</span></a>
+            <a class="button button-outline" href="#services">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></svg>
+              <span data-i18n="hero-link">Explore services</span>
+            </a>
+          </div>
+          <a class="hero-feature" href="#featured"><span data-i18n="featured-label">Featured build</span><span>OmniTrip ↗</span></a>
+          <a class="hero-github mono" href="https://github.com/boreasic" data-i18n="github-link">Boreasic on GitHub ↗</a>
+        </div>
+      </section>
+
+      <section class="frame" id="services" aria-labelledby="services-title">
+        <div class="section-bar mono"><span aria-hidden="true">01</span><span aria-hidden="true">/</span><span data-i18n="nav-services">Services</span></div>
+        <div class="section-body services-intro">
+          <div>
+            <h2 id="services-title"><span data-i18n="services-title">Useful software.</span><br /><span data-i18n="services-title-middle">Built for</span> <span class="accent" data-i18n="services-title-end">your team.</span></h2>
+            <p class="section-copy" data-i18n="services-copy">Small, focused teams building useful software. From customer-facing apps to the tools and automations that keep a business running.</p>
+            <div class="actions">
+              <a class="button" href="#contact"><span aria-hidden="true">↗</span><span data-i18n="hero-cta">Build with us</span></a>
+              <a class="button button-outline" href="#clients" data-i18n="view-work">See client work</a>
+            </div>
+          </div>
+          <ul class="service-index" aria-label="Service lineup" data-i18n-aria="lineup-label">
+            <li><a href="#web-apps"><span class="service-icon web-icon" aria-hidden="true">↗</span><span data-i18n="service-web-title">Web apps</span></a></li>
+            <li><a href="#ios-apps"><span class="service-icon ios-icon" aria-hidden="true">◫</span><span data-i18n="service-ios-title">iOS apps</span></a></li>
+            <li><a href="#internal-tools"><span class="service-icon tools-icon" aria-hidden="true">▦</span><span data-i18n="service-tools-title">Internal tools</span></a></li>
+            <li><a href="#automation"><span class="service-icon automation-icon" aria-hidden="true">⌘</span><span data-i18n="service-auto-title">Automation</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="frame" id="lineup" aria-labelledby="lineup-title">
+        <h2 class="section-bar mono" id="lineup-title"><span aria-hidden="true">02</span><span aria-hidden="true">/</span><span data-i18n="lineup-label">Service lineup</span></h2>
+        <div class="service-grid">
+          <article class="service-card web-card" id="web-apps">
+            <div class="card-meta mono"><span aria-hidden="true">01</span><span data-i18n="category-web">Web development</span></div>
+            <div class="card-image web-preview" aria-hidden="true"><div class="preview-browser"><i></i><b></b><span></span><span></span><span></span></div></div>
+            <div class="card-body">
+              <span class="service-icon web-icon" aria-hidden="true">↗</span>
+              <h3 data-i18n="service-web-title">Web apps</h3>
+              <p data-i18n="service-web-copy">Reliable products and platforms that make complicated work feel simple.</p>
+              <a class="card-link mono" href="#contact"><span data-i18n="service-cta">Get in touch</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="service-card ios-card" id="ios-apps">
+            <div class="card-meta mono"><span aria-hidden="true">02</span><span data-i18n="category-ios">Native development</span></div>
+            <div class="card-image ios-preview" aria-hidden="true"><div class="preview-phone"><i></i><b></b><span></span><span></span></div></div>
+            <div class="card-body">
+              <span class="service-icon ios-icon" aria-hidden="true">◫</span>
+              <h3 data-i18n="service-ios-title">iOS apps</h3>
+              <p data-i18n="service-ios-copy">Native mobile experiences that feel at home on the devices people use every day.</p>
+              <a class="card-link mono" href="#contact"><span data-i18n="service-cta">Get in touch</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="service-card tools-card" id="internal-tools">
+            <div class="card-meta mono"><span aria-hidden="true">03</span><span data-i18n="category-tools">Business software</span></div>
+            <div class="card-image tools-preview" aria-hidden="true"><div class="preview-dashboard"><i></i><b></b><span></span><span></span><span></span></div></div>
+            <div class="card-body">
+              <span class="service-icon tools-icon" aria-hidden="true">▦</span>
+              <h3 data-i18n="service-tools-title">Internal tools</h3>
+              <p data-i18n="service-tools-copy">Purpose-built systems that replace manual work and give your team room to focus.</p>
+              <a class="card-link mono" href="#contact"><span data-i18n="service-cta">Get in touch</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="service-card automation-card" id="automation">
+            <div class="card-meta mono"><span aria-hidden="true">04</span><span data-i18n="category-automation">Connected workflows</span></div>
+            <div class="card-image automation-preview" aria-hidden="true"><div class="preview-flow"><i></i><b></b><span></span><span></span></div></div>
+            <div class="card-body">
+              <span class="service-icon automation-icon" aria-hidden="true">⌘</span>
+              <h3 data-i18n="service-auto-title">Automation</h3>
+              <p data-i18n="service-auto-copy">Connected workflows that move data, decisions, and business forward automatically.</p>
+              <a class="card-link mono" href="#contact"><span data-i18n="service-cta">Get in touch</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="frame" id="approach" aria-labelledby="approach-title">
+        <div class="section-bar mono"><span aria-hidden="true">03</span><span aria-hidden="true">/</span><span data-i18n="nav-approach">Approach</span></div>
+        <div class="section-body">
+          <h2 id="approach-title"><span data-i18n="approach-title">From a good idea</span> <span class="accent" data-i18n="approach-title-end">to a working one.</span></h2>
+          <p class="section-copy" data-i18n="approach-copy">Clear thinking, practical technology, and a partner who stays close from the first sketch to launch and beyond.</p>
+        </div>
+        <ul class="principles-grid">
+          <li><div class="principle-meta" aria-hidden="true"><span>◎</span><span class="mono">01</span></div><h3 data-i18n="principle-clear">Clear thinking</h3><p data-i18n="principle-clear-copy">We agree on what the software needs to do before building it.</p></li>
+          <li><div class="principle-meta" aria-hidden="true"><span>⌘</span><span class="mono">02</span></div><h3 data-i18n="principle-practical">Practical technology</h3><p data-i18n="principle-practical-copy">We choose tools that fit the work and make the software easier to maintain.</p></li>
+          <li><div class="principle-meta" aria-hidden="true"><span>↔</span><span class="mono">03</span></div><h3 data-i18n="principle-close">Close collaboration</h3><p data-i18n="principle-close-copy">We work with your team from the first sketch through launch and beyond.</p></li>
+        </ul>
+      </section>
+
+      <section class="frame" id="featured" aria-labelledby="featured-title">
+        <div class="section-bar mono"><span aria-hidden="true">04</span><span aria-hidden="true">/</span><span data-i18n="featured-label">Featured build</span></div>
+        <div class="section-body feature-body">
+          <span class="feature-mark mono">OmniTrip</span>
+          <h2 id="featured-title"><span data-i18n="featured-title">Every journey,</span><br /><em data-i18n="featured-title-end">organized.</em></h2>
+          <p class="section-copy" data-i18n="featured-copy">Plan every stop, keep track of expenses, and take your trip with you on iPhone, iPad, and Mac.</p>
+          <div class="actions">
+            <a class="button" href="https://boreasic.github.io/omnitrip-web/"><span data-i18n="featured-cta">Explore OmniTrip</span><span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="hero-orbit reveal" aria-hidden="true">
-          <div class="orbit orbit-outer"></div>
-          <div class="orbit orbit-middle"></div>
-          <div class="orbit orbit-inner"></div>
-          <div class="orbit-center">b</div>
-          <span class="orbit-label label-one">SYSTEMS</span>
-          <span class="orbit-label label-two">IN MOTION</span>
-          <span class="orbit-dot dot-one"></span>
-          <span class="orbit-dot dot-two"></span>
-          <span class="orbit-spark spark-one">✦</span>
-          <span class="orbit-spark spark-two">✦</span>
-        </div>
-        <p class="scroll-note">Scroll to explore <span></span></p>
       </section>
 
-      <section class="statement" id="approach">
-        <p class="section-label" data-i18n="statement-label">01 / THE BOREASIC WAY</p>
-        <h2 data-i18n-html="statement-title">From a good idea<br />to a <em>working</em> one.</h2>
-        <div class="statement-bottom">
-          <p data-i18n="statement-copy">Clear thinking, practical technology, and a partner who stays close from the first sketch to launch and beyond.</p>
-          <a class="round-link" href="#services" aria-label="Explore our services">↘</a>
-        </div>
-      </section>
-
-      <section class="services" id="services">
-        <div class="services-heading">
-          <p class="section-label" data-i18n="services-label">02 / WHAT WE DO</p>
-          <p data-i18n="services-copy">Small, focused teams. Useful software. No unnecessary layers.</p>
-        </div>
-        <div class="service-list">
-          <article class="service reveal">
-            <span class="service-number">01</span>
-            <h3 data-i18n="service-web-title">Web apps</h3>
-            <p data-i18n="service-web-copy">Reliable products and platforms that make complicated work feel simple.</p>
-            <span class="service-arrow">↗︎</span>
-          </article>
-          <article class="service reveal">
-            <span class="service-number">02</span>
-            <h3 data-i18n="service-ios-title">iOS apps</h3>
-            <p data-i18n="service-ios-copy">Native mobile experiences that feel at home on the devices people use every day.</p>
-            <span class="service-arrow">↗︎</span>
-          </article>
-          <article class="service reveal">
-            <span class="service-number">03</span>
-            <h3 data-i18n="service-tools-title">Internal tools</h3>
-            <p data-i18n="service-tools-copy">Purpose-built systems that replace manual work and give your team room to focus.</p>
-            <span class="service-arrow">↗︎</span>
-          </article>
-          <article class="service reveal">
-            <span class="service-number">04</span>
-            <h3 data-i18n="service-auto-title">Automation</h3>
-            <p data-i18n="service-auto-copy">Connected workflows that move data, decisions, and business forward automatically.</p>
-            <span class="service-arrow">↗︎</span>
-          </article>
-        </div>
-      </section>
-
-      <section class="featured-product" id="featured">
-        <div class="featured-copy">
-          <p class="section-label" data-i18n="featured-label">03 / FEATURED BUILD</p>
-          <h2 data-i18n-html="featured-title">Every journey,<br /><em>organized.</em></h2>
-          <p data-i18n="featured-copy">
-            OmniTrip is a companion for planning every stop, keeping expenses in view, and carrying an adventure across iPhone, iPad, and Mac.
-          </p>
-          <a class="button button-outline" href="https://boreasic.github.io/omnitrip-web/" target="_blank" rel="noreferrer" data-i18n-html="featured-cta">Explore OmniTrip <span>↗</span></a>
-        </div>
-        <div class="omnitrip-signal" aria-hidden="true">
-          <span class="signal-label">iPhone / iPad / Mac</span>
-          <strong>OMNI<br /><em>TRIP</em></strong>
-          <div class="signal-path"><i></i><i></i><i></i><b></b></div>
-          <span class="signal-caption" data-i18n-html="signal-caption">Every journey,<br />beautifully organized.</span>
-        </div>
-      </section>
-
-      <section class="trusted" id="clients">
-        <div class="trusted-heading">
-          <p class="section-label" data-i18n="trusted-label">04 / TRUSTED BY</p>
-          <h2 data-i18n-html="trusted-title">Built alongside<br />ambitious teams.</h2>
-        </div>
-        <div class="client-grid">
-          <a class="client-card reveal" href="https://hailaran.es/" target="_blank" rel="noreferrer">
-            <span class="client-card-label" data-i18n="client-label">Selected client / 01</span>
+      <section class="frame" id="clients" aria-labelledby="clients-title">
+        <div class="section-bar mono"><span aria-hidden="true">05</span><span aria-hidden="true">/</span><span data-i18n="nav-clients">Clients</span></div>
+        <div class="section-body client-body">
+          <h2 id="clients-title" data-i18n="clients-title">Built alongside ambitious teams.</h2>
+          <a class="client-card" href="https://hailaran.es/">
             <span class="client-name">hailaran<span>.es</span></span>
-            <span class="client-visit" data-i18n="client-visit">Visit site ↗</span>
+            <span class="mono"><span data-i18n="client-visit">Visit site</span> <span aria-hidden="true">↗</span></span>
           </a>
         </div>
       </section>
 
-      <section class="contact" id="contact">
-        <p class="section-label" data-i18n="contact-section-label">05 / START A CONVERSATION</p>
-        <h2 data-i18n-html="contact-title">What could work<br /><em>better?</em></h2>
-        <form class="contact-form" id="contact-form">
-          <label for="email" data-i18n="email-label">Your email address</label>
-          <div class="email-field">
-            <input id="email" name="email" type="email" autocomplete="email" data-i18n-placeholder="email-placeholder" placeholder="you@company.com" required />
-            <button class="button button-light" type="submit" data-i18n-html="contact-cta">Let's talk <span>↗</span></button>
-          </div>
-        </form>
-        <div class="contact-shape" aria-hidden="true"></div>
+      <section class="frame frame-last" id="contact" aria-labelledby="contact-title">
+        <div class="section-body contact-body">
+          <h2 id="contact-title" data-i18n="contact-title">What could work better?</h2>
+          <p class="section-copy" data-i18n="contact-copy">Leave your email and we’ll get in touch about your project.</p>
+          <form class="contact-form" id="contact-form" hidden>
+            <label class="mono" for="email" data-i18n="email-label">Your email address</label>
+            <div class="form-field">
+              <input id="email" name="email" type="email" autocomplete="email" data-i18n-placeholder="email-placeholder" placeholder="you@company.com" required />
+              <button class="button" type="submit"><span data-i18n="contact-cta">Let’s talk</span><span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="form-status" role="status" id="contact-status"></p>
+          </form>
+          <noscript><a class="button" href="mailto:hello@boreasic.com">Email Boreasic ↗</a></noscript>
+        </div>
       </section>
     </main>
 
+    <nav class="section-jump" aria-label="Page sections" data-i18n-aria="section-nav" hidden>
+      <a href="#hero">Boreasic</a>
+      <a href="#services" data-i18n="nav-services">Services</a>
+      <a href="#lineup" data-i18n="lineup-label">Service lineup</a>
+      <a href="#approach" data-i18n="nav-approach">Approach</a>
+      <a href="#featured">OmniTrip</a>
+      <a href="#clients" data-i18n="nav-clients">Clients</a>
+      <a href="#contact" data-i18n="footer-connect">Contact</a>
+    </nav>
+    <div class="scroll-ruler" aria-hidden="true" hidden><span>0%</span></div>
+
     <footer class="site-footer">
-      <div class="footer-main">
-        <div class="footer-intro">
-          <a class="brand" href="#" aria-label="boreasic home"><img class="brand-logo" src="assets/boreasic-mark.png" alt="boreasic" /><span class="footer-brand-name">BOREASIC</span></a>
-          <p data-i18n="footer-intro">Software for teams moving forward.</p>
+      <div class="frame footer-frame">
+        <div class="footer-main">
+          <div class="footer-intro">
+            <a class="brand" href="#top" aria-label="Boreasic home" data-i18n-aria="home-label">
+              <span class="brand-mark" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"></span>
+            </a>
+            <p data-i18n="footer-intro">Software for teams moving forward.</p>
+            <a href="mailto:hello@boreasic.com">hello@boreasic.com</a>
+          </div>
+          <nav class="footer-column" aria-labelledby="footer-explore">
+            <h2 class="mono" id="footer-explore" data-i18n="footer-explore">Explore</h2>
+            <a href="#services" data-i18n="nav-services">Services</a>
+            <a href="#approach" data-i18n="nav-approach">Approach</a>
+            <a href="#clients" data-i18n="nav-clients">Clients</a>
+          </nav>
+          <nav class="footer-column" aria-labelledby="footer-projects">
+            <h2 class="mono" id="footer-projects" data-i18n="footer-projects">Projects</h2>
+            <a href="#featured">OmniTrip</a>
+            <a href="https://hailaran.es/">Hailaran</a>
+          </nav>
+          <nav class="footer-column" aria-labelledby="footer-connect">
+            <h2 class="mono" id="footer-connect" data-i18n="footer-connect">Connect</h2>
+            <a href="#contact" data-i18n="footer-start">Start a conversation</a>
+            <a href="https://github.com/boreasic">GitHub ↗</a>
+          </nav>
         </div>
-        <div class="footer-column">
-          <p class="footer-label" data-i18n="footer-explore">Explore</p>
-          <a href="#services" data-i18n="nav-services">Services</a>
-          <a href="#featured" data-i18n="footer-product">Featured product</a>
-          <a href="#clients" data-i18n="nav-clients">Clients</a>
-        </div>
-        <div class="footer-column">
-          <p class="footer-label" data-i18n="footer-contact">Contact</p>
-          <a href="mailto:hello@boreasic.com">hello@boreasic.com</a>
-          <a href="#contact" data-i18n="footer-start">Start a conversation ↗</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© <span id="year"></span> boreasic</p>
-        <div class="language-switcher" aria-label="Language">
-          <button type="button" data-language="en" aria-pressed="true">EN</button>
-          <span>/</span>
-          <button type="button" data-language="es" aria-pressed="false">ES</button>
+        <div class="footer-bottom mono">
+          <small>© <span id="year">2026</span> Boreasic</small>
+          <div class="footer-controls" hidden>
+            <div class="language-switcher" role="group" aria-label="Language" data-i18n-aria="language-label">
+              <button type="button" data-language="en" aria-pressed="true" lang="en" aria-label="EN English">EN</button>
+              <span aria-hidden="true">/</span>
+              <button type="button" data-language="es" aria-pressed="false" lang="es" aria-label="ES Español">ES</button>
+            </div>
+            <div class="theme-picker">
+              <label for="theme-choice" data-i18n="theme-label">Theme</label>
+              <select id="theme-choice">
+                <option value="system" data-i18n="theme-system">System</option>
+                <option value="light" data-i18n="theme-light">Light</option>
+                <option value="dark" data-i18n="theme-dark">Dark</option>
+              </select>
+            </div>
+          </div>
         </div>
       </div>
     </footer>
 
     <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
-      <form method="dialog">
-        <button class="dialog-close" aria-label="Close search">×</button>
-        <label id="search-title" for="site-search" data-i18n="search-title">Find something</label>
-        <div class="search-field">
-          <input id="site-search" type="search" autocomplete="off" data-i18n-placeholder="search-placeholder" placeholder="Search this page" />
-          <button class="button" id="search-submit" type="submit" data-i18n="search-submit">Search</button>
+      <form class="search-form" id="search-form">
+        <h2 id="search-title" data-i18n="search-title">Find something</h2>
+        <button class="icon-button dialog-close" type="button" aria-label="Close search" data-i18n-aria="search-close">×</button>
+        <div class="form-field">
+          <input id="site-search" type="search" autocomplete="off" aria-label="Search this page" data-i18n-aria="search-placeholder" data-i18n-placeholder="search-placeholder" placeholder="Search this page" required />
+          <button class="button" type="submit" data-i18n="search-submit">Search</button>
         </div>
+        <p class="form-status" role="status" id="search-status"></p>
+        <ul class="search-results" id="search-results"></ul>
       </form>
     </dialog>
-    <div class="toast" role="status" aria-live="polite"></div>
-    <noscript><style>.intro { display: none; }</style></noscript>
-    <script src="script.js"></script>
   </body>
 </html>

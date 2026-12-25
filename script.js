@@ -1,197 +1,338 @@
 const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbw0BHPiIGXn_k-TPh59_eiC77uIOb0X51103Mg7Whq3YXxkQ0kEvpZ1TrUQ5nBaAEWB/exec";
 
-const toast = document.querySelector(".toast");
-let toastTimer;
+const spanish = {
+  "skip": "Saltar al contenido",
+  "home-label": "Inicio de Boreasic",
+  "main-nav": "Navegación principal",
+  "nav-home": "Inicio",
+  "nav-services": "Servicios",
+  "nav-approach": "Enfoque",
+  "nav-clients": "Clientes",
+  "search-label": "Buscar en la página",
+  "hero-title": "Software que mantiene tu negocio en movimiento.",
+  "hero-intro": "Boreasic diseña y desarrolla aplicaciones web, herramientas internas y automatizaciones inteligentes para equipos que quieren trabajar mejor.",
+  "hero-cta": "Crea con nosotros",
+  "hero-link": "Explorar servicios",
+  "github-link": "Boreasic en GitHub ↗",
+  "services-title": "Software útil.",
+  "services-title-middle": "Hecho para",
+  "services-title-end": "tu equipo.",
+  "services-copy": "Equipos pequeños y especializados que crean software útil. Desde aplicaciones para tus clientes hasta las herramientas y automatizaciones del día a día.",
+  "view-work": "Ver trabajos",
+  "lineup-label": "Nuestros servicios",
+  "category-web": "Desarrollo web",
+  "category-ios": "Desarrollo nativo",
+  "category-tools": "Software empresarial",
+  "category-automation": "Flujos conectados",
+  "service-web-title": "Apps web",
+  "service-web-copy": "Productos y plataformas fiables que hacen sencillo el trabajo complejo.",
+  "service-ios-title": "Apps para iOS",
+  "service-ios-copy": "Experiencias móviles nativas que se sienten propias en los dispositivos de cada día.",
+  "service-tools-title": "Herramientas internas",
+  "service-tools-copy": "Sistemas a medida que eliminan el trabajo manual y dejan espacio para lo importante.",
+  "service-auto-title": "Automatización",
+  "service-auto-copy": "Flujos conectados que mueven datos y decisiones de forma automática.",
+  "service-cta": "Contactar",
+  "approach-title": "De una buena idea",
+  "approach-title-end": "a una que funciona.",
+  "approach-copy": "Pensamiento claro, tecnología práctica y un equipo que te acompaña desde el primer boceto hasta el lanzamiento y más allá.",
+  "principle-clear": "Pensamiento claro",
+  "principle-clear-copy": "Acordamos qué debe hacer el software antes de empezar a construirlo.",
+  "principle-practical": "Tecnología práctica",
+  "principle-practical-copy": "Elegimos herramientas adecuadas para el trabajo y que faciliten el mantenimiento.",
+  "principle-close": "Colaboración cercana",
+  "principle-close-copy": "Trabajamos contigo desde el primer boceto hasta el lanzamiento y más allá.",
+  "featured-label": "Proyecto destacado",
+  "featured-title": "Cada viaje,",
+  "featured-title-end": "organizado.",
+  "featured-copy": "Planifica cada parada, controla los gastos y lleva tu viaje contigo en iPhone, iPad y Mac.",
+  "featured-cta": "Explorar OmniTrip",
+  "clients-title": "Junto a equipos ambiciosos.",
+  "client-visit": "Visitar sitio",
+  "contact-title": "¿Qué podría funcionar mejor?",
+  "contact-copy": "Déjanos tu correo y nos pondremos en contacto contigo para hablar de tu proyecto.",
+  "email-label": "Tu dirección de correo",
+  "email-placeholder": "tu@empresa.com",
+  "contact-cta": "Hablemos",
+  "footer-intro": "Software para equipos que avanzan.",
+  "footer-explore": "Explorar",
+  "footer-projects": "Proyectos",
+  "footer-connect": "Contacto",
+  "footer-start": "Iniciar una conversación",
+  "search-title": "Encuentra algo",
+  "search-placeholder": "Busca en esta página",
+  "search-submit": "Buscar",
+  "search-close": "Cerrar búsqueda",
+  "language-label": "Idioma",
+  "theme-label": "Tema",
+  "theme-system": "Sistema",
+  "theme-light": "Claro",
+  "theme-dark": "Oscuro",
+  "section-nav": "Secciones de la página",
+};
 
-const intro = document.querySelector(".intro");
-if (intro) {
-  const finishIntro = () => {
-    document.body.classList.remove("intro-active");
-    document.body.classList.add("intro-complete");
-  };
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    finishIntro();
-  } else {
-    window.setTimeout(finishIntro, 1400);
-  }
-}
-
-const header = document.querySelector(".site-header");
-if (header) {
-  const updateHeader = () => header.classList.toggle("compact", window.scrollY > 60);
-  window.addEventListener("scroll", updateHeader, { passive: true });
-  updateHeader();
-}
-
-const translations = {
+const messages = {
   en: {
-    "nav-services": "Services", "nav-clients": "Clients", "search-label": "Search the page", "contact-label": "Contact Boreasic",
-    "hero-eyebrow": 'Software studio <span>●</span> Building for the web',
-    "hero-title": "Software that<br />keeps business<br /><em>moving.</em>",
-    "hero-intro": "boreasic designs and builds web apps, internal tools, and smart automations for teams ready to work better.",
-    "hero-cta": "Build with us <span>↗</span>", "hero-link": "What we make <span>↓</span>",
-    "statement-label": "01 / THE BOREASIC WAY", "statement-title": "From a good idea<br />to a <em>working</em> one.",
-    "statement-copy": "Clear thinking, practical technology, and a partner who stays close from the first sketch to launch and beyond.",
-    "services-label": "02 / WHAT WE DO", "services-copy": "Small, focused teams. Useful software. No unnecessary layers.",
-    "service-web-title": "Web apps", "service-web-copy": "Reliable products and platforms that make complicated work feel simple.",
-    "service-ios-title": "iOS apps", "service-ios-copy": "Native mobile experiences that feel at home on the devices people use every day.",
-    "service-tools-title": "Internal tools", "service-tools-copy": "Purpose-built systems that replace manual work and give your team room to focus.",
-    "service-auto-title": "Automation", "service-auto-copy": "Connected workflows that move data, decisions, and business forward automatically.",
-    "featured-label": "03 / FEATURED BUILD", "featured-title": "Every journey,<br /><em>organized.</em>",
-    "featured-copy": "OmniTrip is a companion for planning every stop, keeping expenses in view, and carrying an adventure across iPhone, iPad, and Mac.",
-    "featured-cta": "Explore OmniTrip <span>↗</span>", "signal-caption": "Every journey,<br />beautifully organized.",
-    "trusted-label": "04 / TRUSTED BY", "trusted-title": "Built alongside<br />ambitious teams.",
-    "client-label": "Selected client / 01", "client-visit": "Visit site ↗",
-    "contact-section-label": "05 / START A CONVERSATION", "contact-title": "What could work<br /><em>better?</em>",
-    "email-label": "Your email address", "email-placeholder": "you@company.com", "contact-cta": "Let's talk <span>↗</span>",
-    "footer-intro": "Software for teams moving forward.", "footer-explore": "Explore", "footer-product": "Featured product",
-    "footer-contact": "Contact", "footer-start": "Start a conversation ↗",
-    "search-title": "Find something", "search-placeholder": "Search this page", "search-submit": "Search",
+    menuOpen: "Open main menu",
+    menuClose: "Close main menu",
+    noResults: "No matching sections.",
+    searchPrompt: "Enter a search term.",
+    results: count => count === 1 ? "One matching section." : `${count} matching sections.`,
+    contactPending: "Sending…",
+    contactSuccess: "Check your inbox for a confirmation.",
+    contactError: "Something went wrong. Please try again.",
+    contactUnconfigured: "Please email hello@boreasic.com to get in touch.",
   },
   es: {
-    "nav-services": "Servicios", "nav-clients": "Clientes", "search-label": "Buscar en la página", "contact-label": "Contactar con Boreasic",
-    "hero-eyebrow": 'Estudio de software <span>●</span> Construimos para la web',
-    "hero-title": "Software que<br />mantiene tu negocio<br /><em>en movimiento.</em>",
-    "hero-intro": "boreasic diseña y desarrolla aplicaciones web, herramientas internas y automatizaciones inteligentes para equipos que quieren trabajar mejor.",
-    "hero-cta": "Crea con nosotros <span>↗</span>", "hero-link": "Lo que hacemos <span>↓</span>",
-    "statement-label": "01 / EL MÉTODO BOREASIC", "statement-title": "De una buena idea<br />a una que <em>funciona.</em>",
-    "statement-copy": "Pensamiento claro, tecnología práctica y un equipo que te acompaña desde el primer boceto hasta el lanzamiento y más allá.",
-    "services-label": "02 / QUÉ HACEMOS", "services-copy": "Equipos pequeños y especializados. Software útil. Sin capas innecesarias.",
-    "service-web-title": "Apps web", "service-web-copy": "Productos y plataformas fiables que hacen sencillo el trabajo complejo.",
-    "service-ios-title": "Apps para iOS", "service-ios-copy": "Experiencias móviles nativas que se sienten propias en los dispositivos de cada día.",
-    "service-tools-title": "Herramientas internas", "service-tools-copy": "Sistemas a medida que eliminan el trabajo manual y dejan espacio para lo importante.",
-    "service-auto-title": "Automatización", "service-auto-copy": "Flujos conectados que mueven datos, decisiones y negocio de forma automática.",
-    "featured-label": "03 / PROYECTO DESTACADO", "featured-title": "Cada viaje,<br /><em>organizado.</em>",
-    "featured-copy": "OmniTrip ayuda a planificar cada parada, controlar gastos y llevar cualquier aventura en iPhone, iPad y Mac.",
-    "featured-cta": "Explorar OmniTrip <span>↗</span>", "signal-caption": "Cada viaje,<br />bellamente organizado.",
-    "trusted-label": "04 / CONFÍAN EN NOSOTROS", "trusted-title": "Junto a equipos<br />ambiciosos.",
-    "client-label": "Cliente seleccionado / 01", "client-visit": "Visitar sitio ↗",
-    "contact-section-label": "05 / HABLEMOS", "contact-title": "¿Qué podría<br /><em>funcionar mejor?</em>",
-    "email-label": "Tu dirección de correo", "email-placeholder": "tu@empresa.com", "contact-cta": "Hablemos <span>↗</span>",
-    "footer-intro": "Software para equipos que avanzan.", "footer-explore": "Explorar", "footer-product": "Producto destacado",
-    "footer-contact": "Contacto", "footer-start": "Iniciar una conversación ↗",
-    "search-title": "Encuentra algo", "search-placeholder": "Busca en esta página", "search-submit": "Buscar",
+    menuOpen: "Abrir el menú principal",
+    menuClose: "Cerrar el menú principal",
+    noResults: "No hay secciones que coincidan.",
+    searchPrompt: "Escribe un término de búsqueda.",
+    results: count => count === 1 ? "Una sección coincide." : `${count} secciones coinciden.`,
+    contactPending: "Enviando…",
+    contactSuccess: "Revisa tu bandeja de entrada para ver la confirmación.",
+    contactError: "Ha ocurrido un error. Inténtalo de nuevo.",
+    contactUnconfigured: "Escríbenos a hello@boreasic.com para ponerte en contacto.",
   },
 };
 
-function setLanguage(language) {
-  const dictionary = translations[language];
-  if (!dictionary) return;
+const root = document.documentElement;
+const menuToggle = document.getElementById("menu-toggle");
+const siteNav = document.getElementById("site-nav");
+const themeChoice = document.getElementById("theme-choice");
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+const desktopNav = window.matchMedia("(min-width: 64rem)");
+const contactForm = document.getElementById("contact-form");
+const contactStatus = document.getElementById("contact-status");
+let contactMessage = "";
 
-  document.documentElement.lang = language;
-  document.querySelectorAll("[data-i18n]").forEach((element) => {
-    element.textContent = dictionary[element.dataset.i18n];
-  });
-  document.querySelectorAll("[data-i18n-html]").forEach((element) => {
-    element.innerHTML = dictionary[element.dataset.i18nHtml];
-  });
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
-    element.placeholder = dictionary[element.dataset.i18nPlaceholder];
-  });
-  document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
-    element.setAttribute("aria-label", dictionary[element.dataset.i18nAria]);
-  });
-  document.querySelectorAll("[data-language]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.language === language));
-  });
-  localStorage.setItem("boreasic-language", language);
+const localizedElements = [
+  ...Array.from(document.querySelectorAll("[data-i18n]"), element => ({
+    element, key: element.dataset.i18n, property: "textContent", english: element.textContent,
+  })),
+  ...Array.from(document.querySelectorAll("[data-i18n-placeholder]"), element => ({
+    element, key: element.dataset.i18nPlaceholder, property: "placeholder", english: element.placeholder,
+  })),
+  ...Array.from(document.querySelectorAll("[data-i18n-aria]"), element => ({
+    element, key: element.dataset.i18nAria, property: "ariaLabel", english: element.getAttribute("aria-label"),
+  })),
+];
+const languageButtons = document.querySelectorAll("[data-language]");
+
+function readPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 }
 
-const preferredLanguage = localStorage.getItem("boreasic-language")
-  || (navigator.language.toLowerCase().startsWith("es") ? "es" : "en");
-setLanguage(preferredLanguage);
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // The control still works when storage is disabled.
+  }
+}
 
-document.querySelectorAll("[data-language]").forEach((button) => {
-  button.addEventListener("click", () => setLanguage(button.dataset.language));
+function setLanguage(language) {
+  root.lang = language;
+  for (const { element, key, property, english } of localizedElements) {
+    element[property] = language === "es" ? spanish[key] ?? english : english;
+  }
+  for (const button of languageButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  }
+  updateMenuLabel();
+  renderContactStatus();
+}
+
+function updateMenuLabel() {
+  const copy = messages[root.lang];
+  const menuOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-label", menuOpen ? copy.menuClose : copy.menuOpen);
+}
+
+function setTheme() {
+  root.dataset.theme = themeChoice.value === "system"
+    ? (systemTheme.matches ? "dark" : "light")
+    : themeChoice.value;
+}
+
+themeChoice.addEventListener("change", () => {
+  savePreference("boreasic-theme", themeChoice.value);
+  setTheme();
 });
+systemTheme.addEventListener("change", setTheme);
+
+function setMenuOpen(open) {
+  menuToggle.setAttribute("aria-expanded", String(open));
+  updateMenuLabel();
+}
+
+menuToggle.addEventListener("click", () => setMenuOpen(menuToggle.getAttribute("aria-expanded") === "false"));
+siteNav.addEventListener("click", event => {
+  if (desktopNav.matches || !event.target.closest("a")) return;
+  setMenuOpen(false);
+  menuToggle.focus({ preventScroll: true });
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+desktopNav.addEventListener("change", () => setMenuOpen(false));
+
+const defaultLanguage = navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
+const storedLanguage = readPreference("boreasic-language");
+setLanguage(storedLanguage === "es" || storedLanguage === "en" ? storedLanguage : defaultLanguage);
+const storedTheme = readPreference("boreasic-theme");
+themeChoice.value = storedTheme === "light" || storedTheme === "dark" ? storedTheme : "system";
+setTheme();
+for (const button of languageButtons) {
+  button.addEventListener("click", () => {
+    setLanguage(button.dataset.language);
+    savePreference("boreasic-language", button.dataset.language);
+  });
+}
+document.querySelector(".footer-controls").hidden = false;
+menuToggle.hidden = false;
+document.getElementById("year").textContent = new Date().getFullYear();
 
 const searchDialog = document.getElementById("search-dialog");
 const searchToggle = document.getElementById("search-toggle");
-const siteSearch = document.getElementById("site-search");
-if (searchDialog && searchToggle && siteSearch) {
+const searchInput = document.getElementById("site-search");
+const searchStatus = document.getElementById("search-status");
+const searchResults = document.getElementById("search-results");
+const searchSections = document.querySelectorAll("main section[id], .service-card[id]");
+const normalize = text => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+
+if (typeof searchDialog.showModal === "function") {
   searchToggle.addEventListener("click", () => {
+    searchStatus.textContent = "";
+    searchResults.replaceChildren();
     searchDialog.showModal();
-    siteSearch.focus();
+    searchInput.focus();
   });
-  searchDialog.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const query = siteSearch.value.trim();
-    if (query) window.find(query, false, false, true);
-    searchDialog.close();
-  });
+  searchToggle.hidden = false;
 }
 
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("visible");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 3500);
-}
-
-async function sendGasEvent(eventName, details = {}) {
-  if (!GAS_ENDPOINT) {
-    return false;
-  }
-
-  const response = await fetch(GAS_ENDPOINT, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ event: eventName, source: "boreasic.com", timestamp: new Date().toISOString(), ...details }),
-  });
-
-  if (!response.ok && response.type !== "opaque") {
-    throw new Error(`Apps Script returned ${response.status}`);
-  }
-
-  return true;
-}
-
-document.querySelectorAll("[data-gas-event]").forEach((button) => {
-  button.addEventListener("click", async () => {
-    const originalText = button.innerHTML;
-    button.disabled = true;
-    try {
-      const delivered = await sendGasEvent(button.dataset.gasEvent);
-      showToast(delivered ? "Thanks — we'll be in touch." : "Event ready — add your Apps Script URL in script.js to activate it.");
-    } catch (error) {
-      console.error("Could not send Apps Script event:", error);
-      showToast("Something went wrong. Please try again.");
-    } finally {
-      button.disabled = false;
-      button.innerHTML = originalText;
-    }
-  });
+searchDialog.querySelector(".dialog-close").addEventListener("click", () => searchDialog.close());
+searchResults.addEventListener("click", event => {
+  if (event.target.closest("a")) searchDialog.close();
 });
 
-document.getElementById("contact-form").addEventListener("submit", async (event) => {
+document.getElementById("search-form").addEventListener("submit", event => {
   event.preventDefault();
-  const form = event.currentTarget;
-  const email = new FormData(form).get("email").trim();
-  const submitButton = form.querySelector("button[type='submit']");
+  searchResults.replaceChildren();
+  const copy = messages[root.lang];
+  const query = normalize(searchInput.value.trim());
+  if (!query) {
+    searchStatus.textContent = copy.searchPrompt;
+    return;
+  }
 
+  for (const section of searchSections) {
+    const heading = section.id === "lineup"
+      ? section.querySelector("h2 [data-i18n]")
+      : section.querySelector("h1, h2, h3");
+    const source = section.id === "lineup" ? heading : section;
+    if (!normalize(source.textContent.replace(/\s+/g, " ")).includes(query)) continue;
+
+    const link = document.createElement("a");
+    link.href = "#" + section.id;
+    link.textContent = heading.innerText.replace(/\s+/g, " ").trim();
+    const result = document.createElement("li");
+    result.append(link);
+    searchResults.append(result);
+  }
+
+  const count = searchResults.childElementCount;
+  searchStatus.textContent = count ? copy.results(count) : copy.noResults;
+});
+
+function renderContactStatus() {
+  contactStatus.textContent = contactMessage ? messages[root.lang][contactMessage] : "";
+  contactStatus.toggleAttribute("data-error", ["contactError", "contactUnconfigured"].includes(contactMessage));
+}
+
+contactForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const submitButton = contactForm.querySelector("button[type='submit']");
+  if (submitButton.disabled) return;
+  if (!GAS_ENDPOINT) {
+    contactMessage = "contactUnconfigured";
+    renderContactStatus();
+    return;
+  }
+
+  const email = new FormData(contactForm).get("email").trim();
   submitButton.disabled = true;
+  contactMessage = "contactPending";
+  renderContactStatus();
   try {
-    const delivered = await sendGasEvent("contact_email", { email });
-    showToast(
-      delivered
-        ? "Received — check your inbox for a confirmation."
-        : "Form ready — add your Apps Script URL in script.js to activate it.",
-    );
-    if (delivered) form.reset();
-  } catch (error) {
-    console.error("Could not send contact email:", error);
-    showToast("Something went wrong. Please try again.");
+    const response = await fetch(GAS_ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        event: "contact_email",
+        source: "boreasic.com",
+        timestamp: new Date().toISOString(),
+        email,
+      }),
+    });
+
+    if (response.type !== "opaque" && !response.ok) {
+      throw new Error(`Apps Script returned ${response.status}`);
+    }
+
+    contactForm.reset();
+    contactMessage = "contactSuccess";
+  } catch {
+    contactMessage = "contactError";
   } finally {
     submitButton.disabled = false;
+    renderContactStatus();
   }
 });
+contactForm.hidden = false;
 
-const observer = new IntersectionObserver(
-  (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("visible")),
-  { threshold: 0.12 },
-);
+const sectionJump = document.querySelector(".section-jump");
+const ruler = document.querySelector(".scroll-ruler");
+const rulerLabel = ruler.querySelector("span");
+const wideScreen = window.matchMedia("(min-width: 80rem)");
+const sectionLinks = Array.from(sectionJump.querySelectorAll("a"), link => ({
+  link,
+  target: document.getElementById(link.hash.slice(1)),
+}));
 
-document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
-document.getElementById("year").textContent = new Date().getFullYear();
+function updateSectionJump() {
+  const maxScroll = root.scrollHeight - window.innerHeight;
+  const progress = maxScroll > 0 ? Math.min(100, Math.max(0, window.scrollY / maxScroll * 100)) : 0;
+  ruler.style.setProperty("--progress", `${progress}%`);
+  rulerLabel.textContent = `${String(Math.round(progress)).padStart(3, "0")}%`;
+
+  const current = sectionLinks.findLast(({ target }) => target.getBoundingClientRect().top <= 104) ?? sectionLinks[0];
+  for (const { link } of sectionLinks) {
+    if (link === current.link) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+function toggleSectionJump() {
+  sectionJump.hidden = !wideScreen.matches;
+  ruler.hidden = !wideScreen.matches;
+  if (wideScreen.matches) {
+    updateSectionJump();
+    window.addEventListener("scroll", updateSectionJump, { passive: true });
+    window.addEventListener("resize", updateSectionJump);
+  } else {
+    window.removeEventListener("scroll", updateSectionJump);
+    window.removeEventListener("resize", updateSectionJump);
+  }
+}
+
+wideScreen.addEventListener("change", toggleSectionJump);
+toggleSectionJump();
