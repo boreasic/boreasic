@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="251" viewBox="0 0 270 251" role="img" aria-labelledby="title description">
+  <title id="title">Boreasic mark with 18-degree sides and a 42-degree diagonal</title>
+  <desc id="description">The dashed reference outline and the black mark share a height and lower-left corner. The red golden rectangle shares the black mark's bottom edge. The yellow 42-degree guide joins the shared lower-left and the black upper-right corners.</desc>
+  <defs>
+    <marker id="dimension-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L7 4 1 7" fill="none" stroke="#43546a"/></marker>
+    <marker id="red-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L7 4 1 7" fill="none" stroke="#a32820"/></marker>
+  </defs>
+  <rect width="270" height="251" fill="#fff"/>
+  <g transform="translate(56 80)">
+    <path id="symbol" fill="#000" fill-rule="evenodd" d="M0 144 46.788436258 0 159.928202135 0 113.139765878 144Z
+       M103.993935858 0 90.267122168 57 122.970480678 39 96.797642752 66 126.999734073 72 92.368925845 78
+       101.790621004 105 80.941559078 86 55.934266278 144 69.500459158 86 35.68648813 105 63.130559383 78
+       32.928468062 72 67.559276288 66 56.866347804 39 78.826022247 57Z"/>
+    <path id="reference" fill="none" stroke="#849bb7" stroke-width=".85" stroke-dasharray="2 2" stroke-linejoin="round" d="M0.000000 144.000000 48.544256 0.000000 161.139687 0.000000 112.601980 144.000000Z M104.948931 0.000000 91.552820 57.373857 124.164502 39.428701 96.811290 66.076854 126.993467 72.003274 92.853795 77.923146 102.318604 104.863800 81.627431 86.294350 56.201670 144.000000 69.599964 86.538829 35.789901 105.564492 64.057724 77.997362 33.428065 72.014188 68.124361 65.980809 58.519850 38.647243 79.488244 57.465537Z"/>
+  </g>
+  <g font-family="system-ui, sans-serif">
+    <g fill="none" stroke="#43546a" stroke-width=".75">
+      <path d="M56 16V28M215.928202135 16V28M219.928202135 80H244M173.139765878 224H244" stroke-opacity=".45"/>
+      <path d="M56 22H215.928202135" marker-start="url(#dimension-arrow)" marker-end="url(#dimension-arrow)"/>
+      <path d="M240 80V224" marker-start="url(#dimension-arrow)" marker-end="url(#dimension-arrow)"/>
+    </g>
+    <text x="135.964101068" y="16" text-anchor="middle" fill="#253850" font-size="4" font-weight="650">About 160 units wide</text>
+    <text x="248" y="152" transform="rotate(90 248 152)" text-anchor="middle" fill="#253850" font-size="4" font-weight="650">144 units tall</text>
+    <path d="M183 48H193" stroke="#849bb7" stroke-width=".85" stroke-dasharray="2 2"/>
+    <text x="196" y="49.5" fill="#43546a" font-size="4" font-weight="650">Reference outline</text>
+    <g fill="none" stroke="#a32820" stroke-width=".85">
+      <path d="M46 40.93601333H52M46 224H52" stroke-opacity=".45"/>
+      <path d="M48 40.93601333V224" marker-start="url(#red-arrow)" marker-end="url(#red-arrow)"/>
+      <path d="M56 149A75 75 0 0 1 79.176274578 152.670761278"/>
+    </g>
+    <rect x="56" y="40.93601333" width="113.139765878" height="183.06398667" fill="none" stroke="#e45144" stroke-width=".85"/>
+    <g fill="#982d25" font-size="4" font-weight="650">
+      <text x="112.569882939" y="35" text-anchor="middle">Golden rectangle · about 113 units wide</text>
+      <text x="43" y="132.468006665" transform="rotate(-90 43 132.468006665)" text-anchor="middle">About 183 units</text>
+      <text x="66" y="145" text-anchor="middle" font-size="5">18°</text>
+      <text x="112.569882939" y="239" text-anchor="middle">Shared base</text>
+    </g>
+    <path id="guide" d="M56 224L215.928202135 80" fill="none" stroke="#654800" stroke-width="1.25" stroke-dasharray="3 2"/>
+    <path d="M56 224L215.928202135 80" fill="none" stroke="#ffd053" stroke-width=".8" stroke-dasharray="3 2"/>
+    <path d="M79 224A23 23 0 0 0 73.092330986 208.609996054" fill="none" stroke="#ffd053" stroke-width="1"/>
+    <path d="M215.928202135 74V78" stroke="#79570b" stroke-width=".75"/>
+    <circle cx="56" cy="224" r="1" fill="#ffd053"/>
+    <circle cx="215.928202135" cy="80" r="1.1" fill="#ffd053" stroke="#6b4d00" stroke-width=".6"/>
+    <text x="83" y="221" fill="#ffe18b" font-size="5" font-weight="650">42°</text>
+    <text x="215.928202135" y="71" fill="#79570b" font-size="4" text-anchor="middle" font-weight="650">42° meets top-right</text>
+  </g>
+</svg>

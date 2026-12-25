@@ -4,7 +4,7 @@ Static marketing site for GitHub Pages.
 
 ## Logo
 
-The [Boreasic logo specification](docs/boreasic_logo.md) covers the vector assets reconstructed from the *PFM actualizado* reference, including the 18° tilt and its connection to Boreas.
+The [Boreasic logo specification](docs/boreasic_logo.md) includes the SVG variants, placement guidance, and the construction of the 18° tilt and 42° diagonal.
 
 ## Preview
 
