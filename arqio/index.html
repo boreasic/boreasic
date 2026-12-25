@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Arqio is Boreasic’s native editor for TikZ diagrams and Beamer slides on iPhone, iPad, and Mac." />
+    <meta name="color-scheme" content="light dark" />
+    <title>Arqio — Boreasic</title>
+    <link rel="icon" href="../assets/boreasic_logo_mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..750&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script>
+      let language = navigator.language.toLowerCase().startsWith("es") ? "es" : "en";
+      try {
+        const savedLanguage = localStorage.getItem("boreasic-language");
+        const savedTheme = localStorage.getItem("boreasic-theme");
+        if (savedLanguage === "en" || savedLanguage === "es") language = savedLanguage;
+        if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+      } catch {
+        // Use the browser preferences when storage is disabled.
+      }
+      document.documentElement.lang = language;
+    </script>
+  </head>
+  <body class="product-page">
+    <a class="skip-link" href="#arqio-content"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+    <header class="site-header">
+      <div class="product-header">
+        <a class="brand" href="../" aria-label="Boreasic">
+          <span class="brand-mark" aria-hidden="true"></span><span class="brand-wordmark" aria-hidden="true"></span>
+        </a>
+        <a class="product-back mono" href="../#apps">
+          <span aria-hidden="true">←</span>
+          <span class="product-back-label" lang="en">All apps</span><span class="product-back-label" lang="es">Todas las apps</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="frame" id="arqio-content">
+      <section class="section-body product-intro" aria-labelledby="product-name">
+        <h1 id="product-name">Arqio</h1>
+        <p class="section-copy" lang="en">Draw and edit TikZ diagrams and Beamer slides in a native editor that keeps the canvas and LaTeX source in sync.</p>
+        <p class="section-copy" lang="es">Dibuja y edita diagramas TikZ y diapositivas Beamer en un editor nativo que mantiene sincronizados el lienzo y el código LaTeX.</p>
+        <p class="mono app-platforms">iPhone · iPad · Mac</p>
+      </section>
+
+      <ul class="principles-grid product-features">
+        <li>
+          <h2 lang="en">Draw on the canvas</h2>
+          <h2 lang="es">Dibuja en el lienzo</h2>
+          <p lang="en">Move shapes, adjust paths and control points, and edit labels with your drawing in view.</p>
+          <p lang="es">Mueve formas, ajusta trazados y puntos de control, y edita etiquetas con el dibujo a la vista.</p>
+        </li>
+        <li>
+          <h2 lang="en">Work with LaTeX source</h2>
+          <h2 lang="es">Trabaja con código LaTeX</h2>
+          <p lang="en">Open existing .tikz and .tex documents, edit the source, and preview the compiled result.</p>
+          <p lang="es">Abre documentos .tikz y .tex, edita el código y previsualiza el resultado compilado.</p>
+        </li>
+        <li>
+          <h2 lang="en">Export your figures</h2>
+          <h2 lang="es">Exporta tus figuras</h2>
+          <p lang="en">Save drawings as SVG, PDF, or PNG for your papers, presentations, and other documents.</p>
+          <p lang="es">Guarda dibujos en SVG, PDF o PNG para tus artículos, presentaciones y otros documentos.</p>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
