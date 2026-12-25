@@ -451,7 +451,7 @@ h3 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
   text-shadow: 0 2px 3px #0005;
 }
 
-.service-grid, .app-grid, .principles-grid {
+.service-grid, .app-grid, .project-grid, .principles-grid {
   display: grid;
   gap: 1px;
   background: var(--line);
@@ -509,35 +509,33 @@ h3 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
 .card-link:hover, .card-link:focus-visible { color: var(--accent); }
 .card-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -3px; }
 
-.app-card .card-body { padding-top: 24px; }
+.app-card .card-body, .project-grid .card-body { padding-top: 24px; }
 .app-card .card-body p { margin-bottom: 14px; }
 .app-card .card-link { padding-top: 20px; }
 .app-platforms { color: var(--muted); }
 .app-card .card-image img { display: block; width: 100%; height: auto; }
 .arqio-preview { background: #e4e6ed; }
 .omnitrip-preview { background: #9cceef; }
-.virtualshell-preview { background: radial-gradient(ellipse at 42% 25%, #2f6662, #0d2121 81%); }
-
-.terminal-preview {
-  display: grid;
-  width: 77%;
-  overflow: hidden;
-  border: 1px solid #6f9e96;
+.app-card .screenshot-preview img {
+  position: absolute;
+  inset: 18px 0 auto;
+  width: clamp(180px, 62%, 275px);
+  height: auto;
+  margin-inline: auto;
   border-radius: 6px;
-  background: #10191a;
-  color: #d3eee3;
-  font: .75rem/1.45 var(--mono);
-  box-shadow: 0 10px 24px #0006;
+  box-shadow: 0 8px 26px #0003;
 }
 
-.terminal-preview > span {
-  padding: 6px 12px;
-  border-bottom: 1px solid #34564e;
-  background: #223b37;
-}
-
-.terminal-preview code { padding: 9px 12px; font: inherit; }
-.terminal-preview b { color: #89d3b6; }
+.virtualshell-preview { background: #1d272b; }
+.app-card .virtualshell-preview img { width: min(82%, 350px); }
+.atlas-preview { background: #e6decb; }
+.daywork-preview { background: #e9dec6; }
+.iris-ai-preview { background: #17192c; }
+.app-card .iris-ai-preview img { inset-block: auto 16px; }
+.finances-preview { background: #d5e0eb; }
+.hiit-preview { background: #3a4039; }
+.quaver-preview { background: #dfdbef; }
+.font-shelf-preview { background: #e2e7db; }
 
 /* Small interface illustrations for the four services. */
 .web-preview { background: radial-gradient(ellipse at 68% 28%, #6986ac, #2c435d 76%); }
@@ -750,7 +748,7 @@ h3 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
 }
 
 @media (min-width: 40rem) {
-  .service-grid, .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-grid, .project-grid, .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
