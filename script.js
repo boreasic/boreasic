@@ -6,6 +6,7 @@ const spanish = {
   "main-nav": "Navegación principal",
   "nav-home": "Inicio",
   "nav-services": "Servicios",
+  "nav-apps": "Apps",
   "nav-approach": "Enfoque",
   "nav-clients": "Clientes",
   "search-label": "Buscar en la página",
@@ -33,6 +34,11 @@ const spanish = {
   "service-auto-title": "Automatización",
   "service-auto-copy": "Flujos conectados que mueven datos y decisiones de forma automática.",
   "service-cta": "Contactar",
+  "arqio-copy": "Dibuja y edita diagramas TikZ en un lienzo visual que mantiene sincronizado el código LaTeX.",
+  "arqio-cta": "Explorar Arqio",
+  "virtualshell-copy": "Ejecuta una terminal Linux local en iPhone y iPad con pestañas, herramientas de línea de comandos e integración con Archivos.",
+  "virtualshell-cta": "Explorar VirtualShell",
+  "omnitrip-copy": "Organiza itinerarios, sitúa las paradas en el mapa y controla los gastos de viaje en un solo lugar.",
   "approach-title": "De una buena idea",
   "approach-title-end": "a una que funciona.",
   "approach-copy": "Pensamiento claro, tecnología práctica y un equipo que te acompaña desde el primer boceto hasta el lanzamiento y más allá.",
@@ -56,7 +62,6 @@ const spanish = {
   "contact-cta": "Hablemos",
   "footer-intro": "Software para equipos que avanzan.",
   "footer-explore": "Explorar",
-  "footer-projects": "Proyectos",
   "footer-connect": "Contacto",
   "footer-start": "Iniciar una conversación",
   "search-title": "Encuentra algo",
@@ -205,7 +210,7 @@ const searchToggle = document.getElementById("search-toggle");
 const searchInput = document.getElementById("site-search");
 const searchStatus = document.getElementById("search-status");
 const searchResults = document.getElementById("search-results");
-const searchSections = document.querySelectorAll("main section[id], .service-card[id]");
+const searchSections = document.querySelectorAll("main section[id], main article[id]");
 const normalize = text => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 
 if (typeof searchDialog.showModal === "function") {
@@ -234,10 +239,9 @@ document.getElementById("search-form").addEventListener("submit", event => {
   }
 
   for (const section of searchSections) {
-    const heading = section.id === "lineup"
-      ? section.querySelector("h2 [data-i18n]")
-      : section.querySelector("h1, h2, h3");
-    const source = section.id === "lineup" ? heading : section;
+    const sectionLabel = section.querySelector("h2.section-bar [data-i18n]");
+    const heading = sectionLabel ?? section.querySelector("h1, h2, h3");
+    const source = sectionLabel ?? section;
     if (!normalize(source.textContent.replace(/\s+/g, " ")).includes(query)) continue;
 
     const link = document.createElement("a");

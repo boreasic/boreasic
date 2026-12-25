@@ -27,8 +27,8 @@
         <nav class="site-nav" id="site-nav" aria-label="Main navigation" data-i18n-aria="main-nav">
           <a href="#top" aria-current="page"><span data-i18n="nav-home">Home</span></a>
           <a href="#services" data-i18n="nav-services">Services</a>
+          <a href="#apps" data-i18n="nav-apps">Apps</a>
           <a href="#approach" data-i18n="nav-approach">Approach</a>
-          <a href="#featured">OmniTrip</a>
           <a href="#clients" data-i18n="nav-clients">Clients</a>
           <a class="mobile-contact" href="#contact" data-i18n="footer-connect">Contact</a>
         </nav>
@@ -95,7 +95,7 @@
       <section class="frame" id="lineup" aria-labelledby="lineup-title">
         <h2 class="section-bar mono" id="lineup-title"><span aria-hidden="true">02</span><span aria-hidden="true">/</span><span data-i18n="lineup-label">Service lineup</span></h2>
         <div class="service-grid">
-          <article class="service-card web-card" id="web-apps">
+          <article class="showcase-card web-card" id="web-apps">
             <div class="card-meta mono"><span aria-hidden="true">01</span><span data-i18n="category-web">Web development</span></div>
             <div class="card-image web-preview" aria-hidden="true"><div class="preview-browser"><i></i><b></b><span></span><span></span><span></span></div></div>
             <div class="card-body">
@@ -105,7 +105,7 @@
               <a class="card-link mono" href="#contact"><span data-i18n="service-cta">Get in touch</span><span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-card ios-card" id="ios-apps">
+          <article class="showcase-card ios-card" id="ios-apps">
             <div class="card-meta mono"><span aria-hidden="true">02</span><span data-i18n="category-ios">Native development</span></div>
             <div class="card-image ios-preview" aria-hidden="true"><div class="preview-phone"><i></i><b></b><span></span><span></span></div></div>
             <div class="card-body">
@@ -115,7 +115,7 @@
               <a class="card-link mono" href="#contact"><span data-i18n="service-cta">Get in touch</span><span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-card tools-card" id="internal-tools">
+          <article class="showcase-card tools-card" id="internal-tools">
             <div class="card-meta mono"><span aria-hidden="true">03</span><span data-i18n="category-tools">Business software</span></div>
             <div class="card-image tools-preview" aria-hidden="true"><div class="preview-dashboard"><i></i><b></b><span></span><span></span><span></span></div></div>
             <div class="card-body">
@@ -125,7 +125,7 @@
               <a class="card-link mono" href="#contact"><span data-i18n="service-cta">Get in touch</span><span aria-hidden="true">↗</span></a>
             </div>
           </article>
-          <article class="service-card automation-card" id="automation">
+          <article class="showcase-card automation-card" id="automation">
             <div class="card-meta mono"><span aria-hidden="true">04</span><span data-i18n="category-automation">Connected workflows</span></div>
             <div class="card-image automation-preview" aria-hidden="true"><div class="preview-flow"><i></i><b></b><span></span><span></span></div></div>
             <div class="card-body">
@@ -138,8 +138,50 @@
         </div>
       </section>
 
+      <section class="frame" id="apps" aria-labelledby="apps-title">
+        <h2 class="section-bar mono" id="apps-title"><span aria-hidden="true">03</span><span aria-hidden="true">/</span><span data-i18n="nav-apps">Apps</span></h2>
+        <div class="app-grid">
+          <article class="showcase-card app-card" id="arqio">
+            <div class="card-image arqio-preview">
+              <img src="assets/arqio-preview.webp" alt="" width="960" height="557" loading="lazy" decoding="async" />
+            </div>
+            <div class="card-body">
+              <h3>Arqio</h3>
+              <p data-i18n="arqio-copy">Draw and edit TikZ diagrams on a visual canvas that keeps your LaTeX source in sync.</p>
+              <span class="app-platforms mono">iPhone · iPad · Mac</span>
+              <a class="card-link mono" href="https://tikz.dev/editor/"><span data-i18n="arqio-cta">Explore Arqio</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="showcase-card app-card" id="virtualshell">
+            <div class="card-image virtualshell-preview" aria-hidden="true">
+              <div class="terminal-preview">
+                <span>VirtualShell</span>
+                <code><b>~ $</b> uname -m<br />aarch64<br /><br /><b>~ $</b> pwd<br />/root</code>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3>VirtualShell</h3>
+              <p data-i18n="virtualshell-copy">Run a local Linux shell on iPhone and iPad with terminal tabs, familiar command-line tools, and Files integration.</p>
+              <span class="app-platforms mono">iPhone · iPad</span>
+              <a class="card-link mono" href="https://boreasic.github.io/virtualshell/"><span data-i18n="virtualshell-cta">Explore VirtualShell</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="showcase-card app-card" id="omnitrip">
+            <div class="card-image omnitrip-preview">
+              <img src="assets/omnitrip-preview.webp" alt="" width="960" height="600" loading="lazy" decoding="async" />
+            </div>
+            <div class="card-body">
+              <h3>OmniTrip</h3>
+              <p data-i18n="omnitrip-copy">Organize itineraries, map your stops, and keep track of travel expenses in one place.</p>
+              <span class="app-platforms mono">iPhone · iPad · Mac</span>
+              <a class="card-link mono" href="https://boreasic.github.io/omnitrip-web/"><span data-i18n="featured-cta">Explore OmniTrip</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="frame" id="approach" aria-labelledby="approach-title">
-        <div class="section-bar mono"><span aria-hidden="true">03</span><span aria-hidden="true">/</span><span data-i18n="nav-approach">Approach</span></div>
+        <div class="section-bar mono"><span aria-hidden="true">04</span><span aria-hidden="true">/</span><span data-i18n="nav-approach">Approach</span></div>
         <div class="section-body">
           <h2 id="approach-title"><span data-i18n="approach-title">From a good idea</span> <span class="accent" data-i18n="approach-title-end">to a working one.</span></h2>
           <p class="section-copy" data-i18n="approach-copy">Clear thinking, practical technology, and a partner who stays close from the first sketch to launch and beyond.</p>
@@ -152,7 +194,7 @@
       </section>
 
       <section class="frame" id="featured" aria-labelledby="featured-title">
-        <div class="section-bar mono"><span aria-hidden="true">04</span><span aria-hidden="true">/</span><span data-i18n="featured-label">Featured build</span></div>
+        <div class="section-bar mono"><span aria-hidden="true">05</span><span aria-hidden="true">/</span><span data-i18n="featured-label">Featured build</span></div>
         <div class="section-body feature-body">
           <span class="feature-mark mono">OmniTrip</span>
           <h2 id="featured-title"><span data-i18n="featured-title">Every journey,</span><br /><em data-i18n="featured-title-end">organized.</em></h2>
@@ -164,7 +206,7 @@
       </section>
 
       <section class="frame" id="clients" aria-labelledby="clients-title">
-        <div class="section-bar mono"><span aria-hidden="true">05</span><span aria-hidden="true">/</span><span data-i18n="nav-clients">Clients</span></div>
+        <div class="section-bar mono"><span aria-hidden="true">06</span><span aria-hidden="true">/</span><span data-i18n="nav-clients">Clients</span></div>
         <div class="section-body client-body">
           <h2 id="clients-title" data-i18n="clients-title">Built alongside ambitious teams.</h2>
           <a class="client-card" href="https://hailaran.es/">
@@ -195,6 +237,7 @@
       <a href="#hero">Boreasic</a>
       <a href="#services" data-i18n="nav-services">Services</a>
       <a href="#lineup" data-i18n="lineup-label">Service lineup</a>
+      <a href="#apps" data-i18n="nav-apps">Apps</a>
       <a href="#approach" data-i18n="nav-approach">Approach</a>
       <a href="#featured">OmniTrip</a>
       <a href="#clients" data-i18n="nav-clients">Clients</a>
@@ -218,10 +261,11 @@
             <a href="#approach" data-i18n="nav-approach">Approach</a>
             <a href="#clients" data-i18n="nav-clients">Clients</a>
           </nav>
-          <nav class="footer-column" aria-labelledby="footer-projects">
-            <h2 class="mono" id="footer-projects" data-i18n="footer-projects">Projects</h2>
-            <a href="#featured">OmniTrip</a>
-            <a href="https://hailaran.es/">Hailaran</a>
+          <nav class="footer-column" aria-labelledby="footer-apps">
+            <h2 class="mono" id="footer-apps" data-i18n="nav-apps">Apps</h2>
+            <a href="#arqio">Arqio</a>
+            <a href="#virtualshell">VirtualShell</a>
+            <a href="#omnitrip">OmniTrip</a>
           </nav>
           <nav class="footer-column" aria-labelledby="footer-connect">
             <h2 class="mono" id="footer-connect" data-i18n="footer-connect">Connect</h2>

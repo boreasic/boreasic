@@ -451,13 +451,13 @@ h3 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
   text-shadow: 0 2px 3px #0005;
 }
 
-.service-grid, .principles-grid {
+.service-grid, .app-grid, .principles-grid {
   display: grid;
   gap: 1px;
   background: var(--line);
 }
 
-.service-card {
+.showcase-card {
   position: relative;
   display: flex;
   min-width: 0;
@@ -490,8 +490,8 @@ h3 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
   isolation: isolate;
 }
 
-.card-image > div { transition: transform .25s ease; }
-.service-card:hover .card-image > div { transform: scale(1.045); }
+.card-image > :is(div, img) { transition: transform .25s ease; }
+.showcase-card:hover .card-image > :is(div, img) { transform: scale(1.045); }
 
 .card-body {
   display: flex;
@@ -508,6 +508,36 @@ h3 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
 .card-link::after { position: absolute; inset: 0; content: ""; }
 .card-link:hover, .card-link:focus-visible { color: var(--accent); }
 .card-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+.app-card .card-body { padding-top: 24px; }
+.app-card .card-body p { margin-bottom: 14px; }
+.app-card .card-link { padding-top: 20px; }
+.app-platforms { color: var(--muted); }
+.app-card .card-image img { display: block; width: 100%; height: auto; }
+.arqio-preview { background: #e4e6ed; }
+.omnitrip-preview { background: #9cceef; }
+.virtualshell-preview { background: radial-gradient(ellipse at 42% 25%, #2f6662, #0d2121 81%); }
+
+.terminal-preview {
+  display: grid;
+  width: 77%;
+  overflow: hidden;
+  border: 1px solid #6f9e96;
+  border-radius: 6px;
+  background: #10191a;
+  color: #d3eee3;
+  font: .75rem/1.45 var(--mono);
+  box-shadow: 0 10px 24px #0006;
+}
+
+.terminal-preview > span {
+  padding: 6px 12px;
+  border-bottom: 1px solid #34564e;
+  background: #223b37;
+}
+
+.terminal-preview code { padding: 9px 12px; font: inherit; }
+.terminal-preview b { color: #89d3b6; }
 
 /* Small interface illustrations for the four services. */
 .web-preview { background: radial-gradient(ellipse at 68% 28%, #6986ac, #2c435d 76%); }
@@ -730,6 +760,7 @@ h3 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
   .feature-body { padding-block: 96px; }
   .contact-body { padding-block: 112px; }
   .client-body { grid-template-columns: 1.25fr 1fr; gap: 40px; }
+  .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .principles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-main { grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr)); }
   .footer-intro { grid-column: auto; }
