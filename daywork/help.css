@@ -23,6 +23,7 @@
 }
 
 .daywork-prose h2:first-child { margin-top: 0; }
+.daywork-prose > section:not(:last-child) { margin-bottom: 36px; }
 .daywork-prose p, .daywork-prose ul { margin-block: 10px 0; }
 .daywork-prose li + li { margin-top: 8px; }
 .daywork-prose a { color: var(--accent); overflow-wrap: anywhere; }
