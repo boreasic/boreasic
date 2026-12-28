@@ -1,0 +1,36 @@
+.stuff-help .product-intro {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.stuff-help .product-intro h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  text-wrap: balance;
+}
+
+.stuff-help .product-intro .section-copy { margin-inline: 0; }
+.stuff-help .product-intro .mono { margin-top: 20px; color: var(--muted); }
+
+.stuff-prose {
+  max-width: 48rem;
+  padding-top: 36px;
+}
+
+.stuff-prose h2 {
+  margin-top: 36px;
+  font-size: clamp(1.35rem, 4vw, 1.65rem);
+  line-height: 1.2;
+}
+
+.stuff-prose h2:first-child { margin-top: 0; }
+.stuff-prose > section:not(:last-child) { margin-bottom: 36px; }
+.stuff-prose p, .stuff-prose ul { margin-block: 10px 0; }
+.stuff-prose li + li { margin-top: 8px; }
+.stuff-prose a { color: var(--accent); overflow-wrap: anywhere; }
+
+.stuff-help .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-start;
+}

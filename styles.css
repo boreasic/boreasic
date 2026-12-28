@@ -595,7 +595,7 @@ h3 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; }
 .virtualshell-preview { background: #1d272b; }
 .app-card .virtualshell-preview img { width: min(82%, 350px); }
 .atlas-preview { background: #e6decb; }
-.daywork-preview { background: #e9dec6; }
+.stuff-preview { background: #e9dec6; }
 .iris-ai-preview { background: #17192c; }
 .app-card .iris-ai-preview img { inset-block: auto 16px; }
 .finances-preview { background: #d5e0eb; }
