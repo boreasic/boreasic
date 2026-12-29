@@ -109,7 +109,7 @@ const messages = {
     contactPending: "Sending…",
     contactSuccess: "Check your inbox for a confirmation.",
     contactError: "Something went wrong. Please try again.",
-    contactUnconfigured: "Please email hello@boreasic.com to get in touch.",
+    contactUnconfigured: "Please email 0-waivers.flatter@icloud.com to get in touch.",
   },
   es: {
     menuOpen: "Abrir el menú principal",
@@ -120,7 +120,7 @@ const messages = {
     contactPending: "Enviando…",
     contactSuccess: "Revisa tu bandeja de entrada para ver la confirmación.",
     contactError: "Ha ocurrido un error. Inténtalo de nuevo.",
-    contactUnconfigured: "Escríbenos a hello@boreasic.com para ponerte en contacto.",
+    contactUnconfigured: "Escríbenos a 0-waivers.flatter@icloud.com para ponerte en contacto.",
   },
 };
 
